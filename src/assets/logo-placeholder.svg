@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cg" x1="8" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E0C08F"/>
+      <stop offset="1" stop-color="#B88A52"/>
+    </linearGradient>
+  </defs>
+  <!-- house -->
+  <path d="M7 31 32 9l25 22" stroke="url(#cg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 27.5V54h38V27.5" stroke="url(#cg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- appliance (washing machine) -->
+  <rect x="21" y="30" width="22" height="19" rx="3" stroke="url(#cg)" stroke-width="2.6"/>
+  <circle cx="25.5" cy="34" r="1.2" fill="url(#cg)"/>
+  <!-- gear (maintenance) as drum -->
+  <circle cx="33" cy="42" r="4.6" stroke="url(#cg)" stroke-width="3" stroke-dasharray="2.4 2.4"/>
+  <circle cx="33" cy="42" r="2.2" fill="url(#cg)"/>
+</svg>
