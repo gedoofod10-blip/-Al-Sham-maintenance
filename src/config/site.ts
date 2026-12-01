@@ -25,18 +25,18 @@ export const BUSINESS_NAME_EN = "AL SHAM MAINTENANCE CENTER";
 export const BUSINESS_TAGLINE = "خبرة في الصيانة.. وراحة تدوم في بيتك";
 
 /** الرقم الأساسي كما يُعرض للزائر (اتصال + واتساب) */
-export const BUSINESS_PHONE = "01147331661";
+export const BUSINESS_PHONE = "01018824346";
 /** الرقم الدولي الأساسي */
-export const BUSINESS_PHONE_INTL = "+201147331661";
+export const BUSINESS_PHONE_INTL = "+201018824346";
 export const PHONE_URL = `tel:${BUSINESS_PHONE_INTL}`;
 
 /** رقم اتصال هاتفي مباشر إضافي */
-export const BUSINESS_PHONE2 = "01018824346";
-export const BUSINESS_PHONE2_INTL = "+201018824346";
+export const BUSINESS_PHONE2 = "01147331661";
+export const BUSINESS_PHONE2_INTL = "+201147331661";
 export const PHONE2_URL = `tel:${BUSINESS_PHONE2_INTL}`;
 
 /** رقم واتساب بالصيغة الدولية بدون + (الرقم الأساسي) */
-export const WHATSAPP_NUMBER = "201147331661";
+export const WHATSAPP_NUMBER = "201018824346";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export const BUSINESS_ADDRESS =
