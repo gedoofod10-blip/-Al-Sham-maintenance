@@ -2,7 +2,7 @@
 <!-- عدّل النطاق أدناه إلى النطاق الفعلي للموقع بعد النشر (نفس قيمة VITE_SITE_URL في ملف .env) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://alsham-maintenance.example/</loc>
+    <loc>https://al-sham-maintenance.vercel.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
