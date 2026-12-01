@@ -1,12 +1,20 @@
 import { ArrowDown, Award, MapPin, Phone } from "lucide-react";
-import { BUSINESS_PHONE, HERO_IMAGE, PHONE_URL, YEARS_EXPERIENCE } from "../config/site";
+import {
+  BUSINESS_PHONE,
+  BUSINESS_PHONE2,
+  HERO_IMAGE,
+  PHONE2_URL,
+  PHONE_URL,
+  SERVICES,
+  YEARS_EXPERIENCE,
+} from "../config/site";
 import { BOOK_WA_TEXT, waLink } from "../lib/contact";
 import { WhatsAppIcon } from "./BrandIcons";
 import { LinkButton, OpenStatusPill } from "./ui";
 
 const SPECS = [
   { value: `+${YEARS_EXPERIENCE}`, label: "سنة خبرة" },
-  { value: "05", label: "أقسام خدمة" },
+  { value: String(SERVICES.length).padStart(2, "0"), label: "أقسام خدمة" },
   { value: "07", label: "أيام عمل" },
   { value: "01", label: "موقع بالقاهرة الجديدة" },
 ];
@@ -59,7 +67,13 @@ export function Hero() {
               </span>
             </h1>
 
-            <div className="mt-6 border-s-2 border-copper ps-5">
+            <div className="mt-5 border-s-2 border-copper ps-5">
+              <p className="text-[1.05rem] leading-7 font-extrabold text-copper-300 sm:text-[1.12rem]">
+                منطقة التغطية الأساسية: القاهرة الجديدة
+              </p>
+              <p className="mt-1 mb-4 text-[0.88rem] leading-7 text-ivory/60">
+                التجمع الأول · التجمع الخامس · التجمع الثالث · الرحاب · مدينتي · الشروق
+              </p>
               <p className="text-pretty text-[1.02rem] leading-8 text-ivory/85 sm:text-lg">
                 منذ أكثر من 20 عاماً في مجال صيانة وتجديد الأجهزة المنزلية، يقدم مركز الشام خدمات متخصصة للتعامل مع
                 أعطال الأجهزة والحفاظ على كفاءتها.
@@ -91,14 +105,30 @@ export function Hero() {
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="flex flex-col leading-tight">
-                  <span className="text-[0.95rem] font-extrabold">اتصل بنا</span>
-                  <span dir="ltr" className="tnum text-start text-sm font-bold text-copper-300">
+                  <span className="text-[0.78rem] font-bold text-ivory/60">الرقم الأساسي</span>
+                  <span dir="ltr" className="tnum text-start text-[0.95rem] font-extrabold text-copper-300">
                     {BUSINESS_PHONE}
                   </span>
                 </span>
               </a>
 
-              <LinkButton variant="outlineDark" size="lg" href="#services" className="min-h-16">
+              <a
+                href={PHONE2_URL}
+                className="group flex min-h-16 items-center gap-3 rounded-xl border border-ivory/25 px-4 text-ivory transition-all hover:border-copper-light hover:bg-copper/15 active:scale-[0.98]"
+                aria-label={`اتصل بنا على ${BUSINESS_PHONE2}`}
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ivory/10 text-copper-300 transition-transform group-hover:-rotate-12">
+                  <Phone className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[0.78rem] font-bold text-ivory/60">رقم اتصال إضافي</span>
+                  <span dir="ltr" className="tnum text-start text-[0.95rem] font-extrabold text-ivory">
+                    {BUSINESS_PHONE2}
+                  </span>
+                </span>
+              </a>
+
+              <LinkButton variant="outlineDark" size="lg" href="#services" className="min-h-16 sm:col-span-2">
                 اكتشف خدماتنا
                 <ArrowDown className="h-5 w-5" aria-hidden="true" />
               </LinkButton>

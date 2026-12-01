@@ -5,6 +5,8 @@ export interface BookingData {
   brand: string;
   model: string;
   issue: string;
+  /** المنطقة / الحي (من قائمة مناطق التغطية) */
+  area: string;
   address: string;
   date: string; // YYYY-MM-DD
   timeSlot: string;
@@ -20,6 +22,7 @@ export const EMPTY_BOOKING: BookingData = {
   brand: "",
   model: "",
   issue: "",
+  area: "",
   address: "",
   date: "",
   timeSlot: "",
@@ -77,6 +80,11 @@ export function formatPreferredTime(date: string, timeSlot: string): string {
 
 const orDash = (v: string) => (v.trim() ? v.trim() : "غير محدد");
 
+/** العنوان = المنطقة المختارة من القائمة + العنوان التفصيلي */
+export function formatAddress(d: BookingData): string {
+  return [d.area, d.address].map((s) => s.trim()).filter(Boolean).join(" — ");
+}
+
 /** نص رسالة واتساب العربية (يُشفَّر لاحقاً بـ encodeURIComponent) */
 export function buildBookingMessage(d: BookingData): string {
   return [
@@ -90,7 +98,7 @@ export function buildBookingMessage(d: BookingData): string {
     `الماركة: ${orDash(d.brand)}`,
     `الموديل: ${orDash(d.model)}`,
     `وصف العطل: ${d.issue.trim()}`,
-    `العنوان: ${d.address.trim()}`,
+    `العنوان: ${orDash(formatAddress(d))}`,
     `الموعد المفضل: ${orDash(formatPreferredTime(d.date, d.timeSlot))}`,
     `ملاحظات إضافية: ${orDash(d.notes)}`,
     "",

@@ -5,8 +5,10 @@ import {
   Cog,
   Flame,
   Info,
+  Microwave,
   Package,
   Phone,
+  Plug,
   Refrigerator,
   ShieldAlert,
   WashingMachine,
@@ -26,6 +28,9 @@ export const SERVICE_ICONS: Record<ServiceIconKey, LucideIcon> = {
   washer: WashingMachine,
   ac: AirVent,
   heater: Flame,
+  microwave: Microwave,
+  dishwasher: WashingMachine,
+  small: Plug,
   parts: Package,
 };
 

@@ -1,11 +1,60 @@
-import { ExternalLink, Share2 } from "lucide-react";
-import { BUSINESS_NAME, FACEBOOK_MESSENGER_URL, FACEBOOK_PAGE_URL, INSTAGRAM_URL } from "../config/site";
+import { ExternalLink, Phone, Share2 } from "lucide-react";
+import {
+  BUSINESS_NAME,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE2,
+  FACEBOOK_MESSENGER_URL,
+  FACEBOOK_PAGE_URL,
+  INSTAGRAM_URL,
+  PHONE2_URL,
+  PHONE_URL,
+} from "../config/site";
 import { FacebookIcon, InstagramIcon, MessengerIcon } from "./BrandIcons";
 import { LinkButton, SectionHeading } from "./ui";
 
 function pageUrl(): string {
   if (typeof window === "undefined") return "";
   return window.location.href.split("#")[0];
+}
+
+function PhoneTile({
+  href,
+  label,
+  number,
+  primary,
+}: {
+  href: string;
+  label: string;
+  number: string;
+  primary?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      aria-label={`${label} ${number}`}
+      className={[
+        "flex items-center gap-3 rounded-xl border px-4 py-3.5 transition-all active:scale-[0.98]",
+        primary
+          ? "border-deep/25 bg-white hover:border-copper hover:shadow-[0_14px_30px_-22px_rgba(24,60,50,0.8)]"
+          : "border-copper/45 bg-copper/8 hover:border-copper",
+      ].join(" ")}
+    >
+      <span
+        className={[
+          "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg",
+          primary ? "bg-deep text-copper-300" : "bg-copper text-deep-950",
+        ].join(" ")}
+      >
+        <Phone className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <span className="flex min-w-0 flex-col leading-tight">
+        <span className="text-[0.78rem] font-bold text-charcoal-mute">{label}</span>
+        <span dir="ltr" className="tnum text-start text-[1.05rem] font-extrabold text-deep">
+          {number}
+        </span>
+      </span>
+    </a>
+  );
 }
 
 export function Social() {
@@ -24,11 +73,18 @@ export function Social() {
           <SectionHeading
             index="06"
             eyebrow="التواصل"
-            title={<span id="social-title">تابعنا على Facebook</span>}
-            subtitle="تابع منشورات المركز وأخبار الخدمة، أو راسلنا مباشرة عبر Messenger."
+            title={<span id="social-title">تواصل معنا وتابعنا</span>}
+            subtitle="اتصل على أي من رقمينا، أو تابع منشورات المركز وأخبار الخدمة على Facebook."
           />
 
+          {/* أرقام الاتصال */}
           <div className="mt-8 grid gap-3">
+            <PhoneTile href={PHONE_URL} label="الرقم الأساسي" number={BUSINESS_PHONE} primary />
+            <PhoneTile href={PHONE2_URL} label="رقم اتصال إضافي" number={BUSINESS_PHONE2} />
+          </div>
+
+          {/* التواصل الاجتماعي */}
+          <div className="mt-4 grid gap-3">
             {hasFacebook && (
               <LinkButton
                 variant="dark"

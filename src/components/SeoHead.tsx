@@ -4,6 +4,8 @@ import {
   BUSINESS_NAME,
   BUSINESS_NAME_EN,
   BUSINESS_PHONE_INTL,
+  COVERAGE_AREAS,
+  COVERAGE_PRIMARY,
   FACEBOOK_PAGE_URL,
   FAQS,
   GOOGLE_MAPS_URL,
@@ -25,8 +27,7 @@ export function SeoHead() {
       "@type": "LocalBusiness",
       name: BUSINESS_NAME,
       alternateName: BUSINESS_NAME_EN,
-      description:
-        "مركز الشام للصيانة في التجمع الأول، القاهرة الجديدة. صيانة وتجديد الثلاجات والديب فريزر والغسالات الأوتوماتيكية والتكييفات والسخانات.",
+      description: `مركز الشام للصيانة في ${COVERAGE_PRIMARY} — التجمع الأول، القاهرة الجديدة. صيانة وتجديد الثلاجات والغسالات والتكييفات والسخانات والميكروويف وغسالات الأطباق والأجهزة الكهربائية الصغيرة. تغطية ${COVERAGE_PRIMARY}: ${COVERAGE_AREAS.join("، ")}.`,
       telephone: BUSINESS_PHONE_INTL,
       url: `${base}/`,
       image: `${base}/og-image.jpg`,
@@ -39,7 +40,7 @@ export function SeoHead() {
         addressCountry: "EG",
       },
       hasMap: GOOGLE_MAPS_URL,
-      areaServed: ["القاهرة الجديدة", "التجمع الأول", BUSINESS_ADDRESS_SHORT],
+      areaServed: [COVERAGE_PRIMARY, ...COVERAGE_AREAS, BUSINESS_ADDRESS_SHORT],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",

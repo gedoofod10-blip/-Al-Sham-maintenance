@@ -5,11 +5,13 @@ import {
   BUSINESS_NAME,
   BUSINESS_NAME_EN,
   BUSINESS_PHONE,
+  BUSINESS_PHONE2,
   FACEBOOK_MESSENGER_URL,
   FACEBOOK_PAGE_URL,
   GOOGLE_MAPS_URL,
   INSTAGRAM_URL,
   NAV_LINKS,
+  PHONE2_URL,
   PHONE_URL,
   SEO_IMAGE_NOTE,
 } from "../config/site";
@@ -26,16 +28,11 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr]">
         <div>
           <Logo />
-          <p
-            className="mt-4 text-[0.72rem] font-bold tracking-[0.16em] text-copper/80"
-            dir="ltr"
-            style={{ letterSpacing: "0.18em" }}
-          >
+          <p className="mt-4 text-[0.72rem] font-bold text-copper/80" dir="ltr" style={{ letterSpacing: "0.18em" }}>
             {BUSINESS_NAME_EN}
           </p>
           <p className="mt-4 max-w-sm text-pretty text-[0.95rem] leading-8">
-            أكثر من 20 عاماً في صيانة وتجديد الأجهزة المنزلية — ثلاجات، غسالات، تكييفات، وسخانات — في التجمع الأول،
-            القاهرة الجديدة.
+            أكثر من 20 عاماً في صيانة وتجديد الأجهزة المنزلية — في القاهرة الجديدة، التجمع الأول.
           </p>
           <div className="mt-5 flex items-center gap-2.5">
             <a href={waLink(BOOK_WA_TEXT)} target="_blank" rel="noopener noreferrer" aria-label="واتساب" className={socialBtn}>
@@ -80,11 +77,27 @@ export function Footer() {
 
         <div>
           <h2 className="text-[0.78rem] font-extrabold text-copper-300">تواصل معنا</h2>
-          <ul className="mt-3 space-y-4 text-[0.95rem]">
-            <li className="flex items-start gap-3 border-b border-ivory/10 pb-3">
-              <Phone className="mt-1 h-4.5 w-4.5 shrink-0 text-copper" aria-hidden="true" />
-              <a href={PHONE_URL} dir="ltr" className="tnum font-extrabold text-ivory hover:text-copper-300">
-                {BUSINESS_PHONE}
+          <ul className="mt-3 space-y-3 text-[0.95rem]">
+            <li className="border-b border-ivory/10 pb-3">
+              <a href={PHONE_URL} className="flex items-center gap-3">
+                <Phone className="h-4.5 w-4.5 shrink-0 text-copper" aria-hidden="true" />
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[0.72rem] font-bold text-ivory/55">الرقم الأساسي</span>
+                  <span dir="ltr" className="tnum text-start font-extrabold text-ivory hover:text-copper-300">
+                    {BUSINESS_PHONE}
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li className="border-b border-ivory/10 pb-3">
+              <a href={PHONE2_URL} className="flex items-center gap-3">
+                <Phone className="h-4.5 w-4.5 shrink-0 text-copper" aria-hidden="true" />
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[0.72rem] font-bold text-ivory/55">رقم اتصال إضافي</span>
+                  <span dir="ltr" className="tnum text-start font-extrabold text-ivory hover:text-copper-300">
+                    {BUSINESS_PHONE2}
+                  </span>
+                </span>
               </a>
             </li>
             <li className="flex items-start gap-3">

@@ -11,7 +11,14 @@ import {
   Pencil,
   Send,
 } from "lucide-react";
-import { BUSINESS_PHONE, DEVICE_OPTIONS, PHONE_URL, TIME_SLOTS } from "../config/site";
+import {
+  BUSINESS_PHONE,
+  COVERAGE_AREAS,
+  COVERAGE_PRIMARY,
+  DEVICE_OPTIONS,
+  PHONE_URL,
+  TIME_SLOTS,
+} from "../config/site";
 import {
   EMPTY_BOOKING,
   buildBookingMessage,
@@ -347,14 +354,42 @@ export function Booking({ preset }: { preset: BookingPreset }) {
               <fieldset className="mt-7 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
                 <Legend n="3">العنوان والموعد</Legend>
 
-                <Field id="bk-address" label="المنطقة والعنوان" required error={errors.address} className="sm:col-span-2">
+                <Field id="bk-area" label="المنطقة / الحي" className="sm:col-span-2">
+                  <div className="relative">
+                    <select
+                      id="bk-area"
+                      value={data.area}
+                      onChange={set("area")}
+                      className={cn(inputCls(), "h-12 appearance-none pe-11", !data.area && "text-charcoal-mute/70")}
+                    >
+                      <option value="">اختر المنطقة…</option>
+                      <optgroup label={COVERAGE_PRIMARY}>
+                        {COVERAGE_AREAS.map((a) => (
+                          <option key={a} value={`${COVERAGE_PRIMARY} — ${a}`}>
+                            {a}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <option value="منطقة أخرى">منطقة أخرى</option>
+                    </select>
+                    <ChevronDown
+                      className="pointer-events-none absolute end-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-deep"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p className="mt-1.5 text-xs leading-6 text-charcoal-mute">
+                    نغطي {COVERAGE_PRIMARY}: {COVERAGE_AREAS.join("، ")}
+                  </p>
+                </Field>
+
+                <Field id="bk-address" label="العنوان بالتفصيل" required error={errors.address} className="sm:col-span-2">
                   <textarea
                     id="bk-address"
                     rows={2}
                     autoComplete="street-address"
                     value={data.address}
                     onChange={set("address")}
-                    placeholder="المنطقة / المجاورة / الشارع / رقم العمارة"
+                    placeholder="المجاورة / الشارع / رقم العمارة / الطابق"
                     aria-invalid={!!errors.address}
                     aria-describedby={errors.address ? "bk-address-error" : undefined}
                     className={cn(inputCls(errors.address), "resize-y py-3 leading-7")}

@@ -4,9 +4,13 @@ import {
   BUSINESS_HOURS,
   BUSINESS_NAME,
   BUSINESS_PHONE,
+  BUSINESS_PHONE2,
+  COVERAGE_AREAS,
+  COVERAGE_PRIMARY,
   GOOGLE_MAPS_DIRECTIONS_URL,
   GOOGLE_MAPS_EMBED_URL,
   GOOGLE_MAPS_URL,
+  PHONE2_URL,
   PHONE_URL,
 } from "../config/site";
 import { LinkButton, OpenStatusPill, SectionHeading } from "./ui";
@@ -20,17 +24,49 @@ export function Location() {
         <SectionHeading
           tone="dark"
           index="07"
-          eyebrow="الموقع"
+          eyebrow="الموقع والتغطية"
           title={<span id="location-title">زورنا في مركز الشام للصيانة</span>}
           subtitle="التجمع الأول — المجاورة الثامنة، القاهرة الجديدة. الموقع محدّد على خرائط Google وزر الاتجاهات جاهز."
         />
 
-        <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8">
+        {/* مناطق التغطية */}
+        <div className="mt-8 rounded-2xl border border-ivory/15 bg-ivory/[0.04] p-5 sm:p-6">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-copper text-deep-950">
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-[1.05rem] font-extrabold">مناطق التغطية</h3>
+            <span className="tnum ms-auto rounded-md border border-ivory/25 px-2 py-1 text-[0.7rem] font-extrabold text-ivory/60">
+              COVERAGE
+            </span>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <span className="rounded-lg bg-copper px-4 py-2.5 text-[0.95rem] font-extrabold text-deep-950">
+              {COVERAGE_PRIMARY} — المنطقة الرئيسية
+            </span>
+            {COVERAGE_AREAS.map((a) => (
+              <span
+                key={a}
+                className="rounded-lg border border-ivory/25 px-3.5 py-2 text-[0.9rem] font-bold text-ivory/85"
+              >
+                {a}
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-4 text-pretty text-[0.93rem] leading-7 text-ivory/65">
+            نغطي <strong className="text-copper-300">{COVERAGE_PRIMARY}</strong> بالكامل مع أحيائها —{" "}
+            {COVERAGE_AREAS.join("، ")} — من موقعنا في التجمع الأول، المجاورة الثامنة.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8">
           {/* ملف البيانات */}
           <div className="rounded-2xl border border-ivory/15 bg-ivory/[0.04]">
             <div className="flex items-center gap-3 border-b border-ivory/15 px-5 py-4 sm:px-6">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-copper text-deep-950">
-                <MapPin className="h-5 w-5" aria-hidden="true" />
+                <Clock className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="text-[1.05rem] font-extrabold">بيانات المركز</h3>
               <span className="tnum ms-auto rounded-md border border-ivory/25 px-2 py-1 text-[0.7rem] font-extrabold text-ivory/60">
@@ -65,9 +101,18 @@ export function Location() {
 
               <div className="py-4">
                 <dt className="text-[0.78rem] font-extrabold text-copper-300">التواصل</dt>
-                <dd className="mt-1.5">
-                  <a href={PHONE_URL} dir="ltr" className="tnum text-xl font-extrabold text-ivory hover:text-copper-300">
-                    {BUSINESS_PHONE}
+                <dd className="mt-2 grid gap-2.5 sm:grid-cols-2">
+                  <a href={PHONE_URL} className="flex flex-col leading-tight">
+                    <span className="text-[0.72rem] font-bold text-ivory/55">الرقم الأساسي</span>
+                    <span dir="ltr" className="tnum text-start text-lg font-extrabold text-ivory hover:text-copper-300">
+                      {BUSINESS_PHONE}
+                    </span>
+                  </a>
+                  <a href={PHONE2_URL} className="flex flex-col leading-tight">
+                    <span className="text-[0.72rem] font-bold text-ivory/55">رقم اتصال إضافي</span>
+                    <span dir="ltr" className="tnum text-start text-lg font-extrabold text-ivory hover:text-copper-300">
+                      {BUSINESS_PHONE2}
+                    </span>
                   </a>
                 </dd>
               </div>
@@ -101,7 +146,7 @@ export function Location() {
           {/* الخريطة */}
           <div className="overflow-hidden rounded-2xl border border-ivory/15 bg-deep-900">
             <div className="flex items-center gap-3 border-b border-ivory/15 px-5 py-4">
-              <Clock className="h-4.5 w-4.5 text-copper-300" aria-hidden="true" />
+              <MapPin className="h-4.5 w-4.5 text-copper-300" aria-hidden="true" />
               <p className="text-[0.9rem] font-extrabold">الخريطة — {BUSINESS_NAME}</p>
               <span className="ms-auto h-2 w-2 animate-pulse rounded-full bg-wa-bright" aria-hidden="true" />
             </div>
