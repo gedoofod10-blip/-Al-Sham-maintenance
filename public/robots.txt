@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # عدّل النطاق أدناه إلى النطاق الفعلي للموقع بعد النشر (نفس قيمة VITE_SITE_URL في ملف .env)
-Sitemap: https://alsham-maintenance.example/sitemap.xml
+Sitemap: https://al-sham-maintenance.vercel.app/sitemap.xml
